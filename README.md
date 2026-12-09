@@ -50,6 +50,11 @@ Antes, isso dependia de planilhas, mensagens e de um sistema pago só para emiti
 * **Rastreio pelo Traccar Client** (iPhone e Android), configurado por **QR Code**, funcionando com a tela bloqueada.
 * **Mapa (OpenStreetMap) e previsão de chegada com trânsito ao vivo (TomTom)** para avisar a obra.
 * **Entrega comprovada** com foto, assinatura e quem recebeu. Fora da rota, nenhuma localização é gravada.
+* **Comprovante pelo WhatsApp** com endereço seguro e código aleatório.
+* **Funciona sem internet:** entregas e pontos de GPS ficam no celular e são enviados sozinhos quando a conexão volta, sem duplicar.
+* **Não perde pontos:** quando o rastreador descarrega muitos pontos de uma vez, o servidor organiza a fila e tenta de novo sozinho.
+* **Filtro de GPS inteligente:** descarta leituras imprecisas e saltos impossíveis; um trecho sem sinal é medido pelas ruas, não em linha reta.
+* **Mapa para o motorista** durante a rota.
 
 ### 📦 Estoque da cozinha
 * **Entrada pelo XML da NF-e** de compra, ligando cada item pelo código do fornecedor; a mesma nota nunca entra duas vezes.
@@ -58,6 +63,7 @@ Antes, isso dependia de planilhas, mensagens e de um sistema pago só para emiti
 ### 📊 Medições e fechamentos
 * Fechamentos por **quinzena, mês, 21 a 20 ou 26 a 25**, conforme o contrato de cada cliente.
 * Medições por planilha, painel financeiro por obra e exportação em **Excel e PDF**.
+* **Diluição sob medida:** só café, almoço, lanche, janta ou tudo, incluindo sábado, domingo ou os dois.
 * **Avaliações das refeições** pelos clientes, com índice de satisfação (NPS).
 
 ### 🧾 Notas fiscais (NF-e) direto pela SEFAZ
@@ -70,10 +76,65 @@ Antes, isso dependia de planilhas, mensagens e de um sistema pago só para emiti
 
 ---
 
-## 🔐 Segurança e LGPD
-* Perfis de acesso, **proteção CSRF**, bloqueio após senhas erradas, sessão que expira e **registro de tudo o que cada conta faz**.
-* Certificados e XMLs guardados só no servidor; backup diário conferido.
-* Política de privacidade com finalidade de cada dado; localização dos motoristas apagada após o prazo definido.
+## ⚡ Desempenho e celular
+* Telas pré-carregadas, navegação sem recarregar a página e arquivos compactados guardados no navegador.
+* Bibliotecas servidas pelo próprio servidor, sem depender de serviços de fora.
+* **À prova de duplo clique:** o mesmo pedido nunca é enviado duas vezes.
+* **Rascunho automático:** se a sessão expira, o que foi digitado volta preenchido depois do login. Senhas e arquivos nunca são guardados.
+* Internet ruim não trava a tela, e a mensagem de erro avisa que os dados continuam lá.
+* Layout revisado no celular e no computador, **contraste no padrão WCAG AA**, botões com nome para leitor de tela e páginas de erro amigáveis.
+
+---
+
+## 🔐 Segurança (app e site)
+
+**Contas e login**
+* Bloqueio de senhas erradas por usuário e pela conexão real, com espera automática: um robô não escapa trocando de endereço.
+* **Conta desativada sai na hora**, inclusive de um celular perdido.
+* **Trocar a senha derruba todos os acessos antigos**, incluindo o "lembrar login".
+* Aviso automático ao administrador quando a senha de um administrador muda, quando alguém entra de um endereço novo ou é bloqueado.
+* Senhas sempre criptografadas; depois de um login expirado, a pessoa volta para a tela onde estava, nunca para um site de fora.
+
+**Páginas e links**
+* **Política de conteúdo (CSP):** a página só executa scripts do próprio sistema. HTTPS obrigatório, proteção contra ser embutida em outro site e câmera e microfone bloqueados onde não são usados.
+* **Proteção CSRF** em todo formulário.
+* **Links enviados sempre com o domínio oficial** (comprovante no WhatsApp, QR do rastreador), o que impede a técnica de roubar contas por links falsos.
+* **Só o domínio oficial responde:** um site clone apontando para o servidor recebe "não encontrado".
+* **Arquivos conferidos pelo conteúdo**, não só pela extensão: fotos de entrega, imagens do site e XML de nota fiscal.
+* **Cada cliente só vê a própria empresa e as obras liberadas para ele.**
+* Nenhuma senha no código-fonte e código publicado compactado, com cláusula de cópia proibida nos termos de uso.
+
+**Auditoria**
+* Revisão de segurança pelo **método security-audit da Cloudflare**: só conta como falha o que permite acessar ou alterar o que não é seu, sempre comprovado em teste isolado com dados fictícios.
+* Acesso testado entrando como cada tipo de usuário e tentando abrir todas as telas administrativas.
+* **25 cenários de uso real** aplicados e documentados (queda de internet, bateria, sessão expirada, duplo clique, arquivo grande e outros).
+* **Registro de tudo** que é feito no sistema, inclusive as movimentações de estoque.
+
+---
+
+## 🛡️ Privacidade (LGPD)
+* Política de Privacidade, Termos de Uso e página de Acessibilidade no app e no site, com link no rodapé e no login.
+* Coleta só do necessário; localização dos motoristas só durante a rota e apagada após o prazo definido.
+* Certificados e XMLs guardados só no servidor, com backup diário conferido.
+
+---
+
+## 🌐 O site · [gsialimentacao.com](https://gsialimentacao.com)
+* Seis páginas, cotação online, assistente virtual **Joca** e painel próprio para a equipe atualizar o site.
+* **Bonito ao compartilhar:** imagem, título e descrição próprios em cada página no WhatsApp e nas redes.
+* **SEO:** título e descrição únicos por página, sitemap e dados da empresa no formato que o Google lê.
+* **GEO:** arquivo que apresenta a empresa às IAs (ChatGPT, Gemini e Perplexity).
+* **Mídia muito mais leve, com a mesma imagem na tela:**
+
+  | Arquivo | Antes | Depois |
+  |---|---|---|
+  | Vídeo da capa | 4,7 MB | 0,45 MB |
+  | Animação de entrada | 4,7 MB | 2 MB |
+  | Foto do mascote | 593 KB | 35 KB |
+
+* Botão fixo de WhatsApp no celular com a mensagem de cotação pronta.
+* Avaliações só aparecem depois de aprovadas; painel protegido, fora do Google e sem cache.
+* Só cookies essenciais, por isso não precisa de banner de cookies.
 
 ---
 
