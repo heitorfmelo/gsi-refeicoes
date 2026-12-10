@@ -12,6 +12,22 @@
 
 ---
 
+## 📸 Telas
+
+<table>
+<tr><td width="50%" valign="top"><img src="docs/telas/gsi_painel.jpg" alt="Painel gerencial: faturamento, refeições servidas, pedidos e NPS do período" width="100%"><br><sub>Painel gerencial: faturamento, refeições servidas, pedidos e NPS do período</sub></td><td width="50%" valign="top"><img src="docs/telas/gsi_visao.jpg" alt="Visão geral do período comparando ciclos e empresas" width="100%"><br><sub>Visão geral do período comparando ciclos e empresas</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/telas/gsi_tv.jpg" alt="TV da cozinha com os pedidos liberados por obra, ao vivo" width="100%"><br><sub>TV da cozinha com os pedidos liberados por obra, ao vivo</sub></td><td width="50%" valign="top"><img src="docs/telas/gsi_motoristas.jpg" alt="Motoristas e rotas: os carros no mapa, entregas feitas e km rodados no dia" width="100%"><br><sub>Motoristas e rotas: os carros no mapa, entregas feitas e km rodados no dia</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/telas/gsi_execucao.jpg" alt="Linha do tempo da rota: cada entrega com hora, local conferido e quem recebeu" width="100%"><br><sub>Linha do tempo da rota: cada entrega com hora, local conferido e quem recebeu</sub></td><td width="50%" valign="top"><img src="docs/telas/gsi_m_entrega.jpg" alt="Celular do motorista: próxima entrega, o que levar e atalhos para Waze e Google Maps" width="100%"><br><sub>Celular do motorista: próxima entrega, o que levar e atalhos para Waze e Google Maps</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/telas/gsi_m_entreguei.jpg" alt="Confirmação da entrega com nome, foto e assinatura com o dedo" width="100%"><br><sub>Confirmação da entrega com nome, foto e assinatura com o dedo</sub></td><td width="50%" valign="top"><img src="docs/telas/gsi_m_acompanha.jpg" alt="A obra acompanha a chegada: carro no mapa, entregas antes da sua e previsão" width="100%"><br><sub>A obra acompanha a chegada: carro no mapa, entregas antes da sua e previsão</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/telas/gsi_estoque.jpg" alt="Controle de estoque com alertas de compra" width="100%"><br><sub>Controle de estoque com alertas de compra</sub></td><td width="50%" valign="top"><img src="docs/telas/gsi_custos.jpg" alt="Custos e margem por obra pela ficha técnica" width="100%"><br><sub>Custos e margem por obra pela ficha técnica</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/telas/gsi_nps.jpg" alt="Qualidade (NPS): notas e comentários das obras" width="100%"><br><sub>Qualidade (NPS): notas e comentários das obras</sub></td><td width="50%" valign="top"><img src="docs/telas/gsi_site.jpg" alt="Página inicial com vídeo, a GSI em números e chamada para cotação" width="100%"><br><sub>Página inicial com vídeo, a GSI em números e chamada para cotação</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/telas/gsi_site_cotacao.jpg" alt="Cotação online com aviso de uso dos dados" width="100%"><br><sub>Cotação online com aviso de uso dos dados</sub></td><td width="50%" valign="top"><img src="docs/telas/gsi_site_connect.jpg" alt="GSI Connect: publicações da nutricionista, notícias e avaliações" width="100%"><br><sub>GSI Connect: publicações da nutricionista, notícias e avaliações</sub></td></tr>
+</table>
+
+<sub>Telas tiradas do sistema rodando com dados fictícios.</sub>
+
+---
+
 ## 🎯 O desafio
 
 A **[GSI Alimentação](https://gsialimentacao.com)** fornece refeições coletivas para obras e empresas em Aracaju (SE). Cada cliente tem várias obras, cada obra tem regras de preço e saldo, a cozinha precisa saber o que produzir, os motoristas precisam saber para onde ir e o faturamento sai em ciclos diferentes para cada cliente, por **duas empresas do grupo** com regimes tributários diferentes.
@@ -72,7 +88,7 @@ Antes, isso dependia de planilhas, mensagens e de um sistema pago só para emiti
 * **DANFE em PDF e XML**, envio por e-mail, **carta de correção, cancelamento e inutilização** de números.
 * Impostos configuráveis por empresa e produto, já com os campos da **reforma tributária (IBS/CBS)**.
 * Cadastro de destinatários com **busca pelo CNPJ** e **zip dos XMLs do mês para o contador**.
-* XML validado nas regras oficiais da SEFAZ e conferido ao centavo com notas reais. **Status: em implantação**, começando pelo ambiente de homologação da SEFAZ.
+* XML validado nas regras oficiais da SEFAZ e conferido ao centavo com notas reais. **Produção e homologação separadas:** notas de teste ficam à parte e podem ser apagadas; nota de produção, não.
 
 ---
 
