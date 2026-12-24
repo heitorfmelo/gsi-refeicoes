@@ -65,7 +65,7 @@ Antes, isso dependia de planilhas, mensagens e de um sistema pago só para emiti
 * **Planejamento do dia** com a ordem das entregas e o que levar para cada obra.
 * **Rastreio pelo Traccar Client** (iPhone e Android), configurado por **QR Code**, funcionando com a tela bloqueada.
 * **Mapa (OpenStreetMap) e previsão de chegada com trânsito ao vivo (TomTom)** para avisar a obra.
-* **Entrega comprovada** com foto, assinatura e quem recebeu. Fora da rota, nenhuma localização é gravada.
+* **Entrega comprovada** com várias fotos com legenda, assinatura e quem recebeu, e um check na tela confirmando o registro. Fora da rota, nenhuma localização é gravada.
 * **Comprovante pelo WhatsApp** com endereço seguro e código aleatório.
 * **Funciona sem internet:** entregas e pontos de GPS ficam no celular e são enviados sozinhos quando a conexão volta, sem duplicar.
 * **Não perde pontos:** quando o rastreador descarrega muitos pontos de uma vez, o servidor organiza a fila e tenta de novo sozinho.
@@ -74,11 +74,12 @@ Antes, isso dependia de planilhas, mensagens e de um sistema pago só para emiti
 
 ### 📦 Estoque da cozinha
 * **Entrada pelo XML da NF-e** de compra, ligando cada item pelo código do fornecedor; a mesma nota nunca entra duas vezes.
-* Quantidades decimais (2,5 kg), sugestão de compras e produtos inativos sem perder o histórico.
+* **Compra em caixa, sai em unidade:** cadastra o que vem em cada embalagem (caixa com 8 caixinhas de 15 sucos) e o sistema converte sozinho.
+* Quantidades decimais (2,5 kg), sugestão de compras e produtos inativos sem perder o histórico; depois de editar, a tela volta para a mesma página e busca.
 
 ### 📊 Medições e fechamentos
 * Fechamentos por **quinzena, mês, 21 a 20 ou 26 a 25**, conforme o contrato de cada cliente.
-* Medições por planilha, painel financeiro por obra e exportação em **Excel e PDF**.
+* Medições por planilha, painel financeiro por obra e exportação em **Excel e PDF**; as planilhas saem prontas para imprimir em A4, com o cabeçalho em cada página.
 * **Diluição sob medida:** só café, almoço, lanche, janta ou tudo, incluindo sábado, domingo ou os dois.
 * **Avaliações das refeições** pelos clientes, com índice de satisfação (NPS).
 
@@ -123,6 +124,7 @@ Antes, isso dependia de planilhas, mensagens e de um sistema pago só para emiti
 **Auditoria**
 * Revisão de segurança pelo **método security-audit da Cloudflare**: só conta como falha o que permite acessar ou alterar o que não é seu, sempre comprovado em teste isolado com dados fictícios.
 * Acesso testado entrando como cada tipo de usuário e tentando abrir todas as telas administrativas.
+* **Testes de invasão:** 14 tipos de ataque feitos de verdade, em 25 verificações no app e 18 no site, todas aprovadas. Fecharam script escondido em nomes e posts, redirecionamento para site externo, o mesmo saldo de aditivo gasto por dois pedidos ao mesmo tempo e tentativa de adivinhar os códigos dos celulares.
 * **25 cenários de uso real** aplicados e documentados (queda de internet, bateria, sessão expirada, duplo clique, arquivo grande e outros).
 * **Registro de tudo** que é feito no sistema, inclusive as movimentações de estoque.
 
@@ -145,9 +147,10 @@ Antes, isso dependia de planilhas, mensagens e de um sistema pago só para emiti
   | Arquivo | Antes | Depois |
   |---|---|---|
   | Vídeo da capa | 4,7 MB | 0,45 MB |
-  | Animação de entrada | 4,7 MB | 2 MB |
+  | Animação de entrada | 4,7 MB | 0,2 MB |
   | Foto do mascote | 593 KB | 35 KB |
 
+* **Abertura e animações:** a logo se monta na abertura, as cores são as exatas da marca, os títulos entram palavra por palavra e os números rolam. Quem pede menos movimento no celular vê tudo parado.
 * Botão fixo de WhatsApp no celular com a mensagem de cotação pronta.
 * Avaliações só aparecem depois de aprovadas; painel protegido, fora do Google e sem cache.
 * Só cookies essenciais, por isso não precisa de banner de cookies.
